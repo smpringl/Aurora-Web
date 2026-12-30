@@ -12,6 +12,10 @@ import Docs from "./pages/Docs";
 import Onboarding from "./pages/Onboarding";
 import Status from "./pages/Status";
 import NotFound from "./pages/NotFound";
+import { lazy, Suspense } from "react";
+
+// Copy deck v02 preview pages (temporary)
+const TestRoutes = lazy(() => import("./pages/test/TestRoutes"));
 
 const queryClient = new QueryClient();
 
@@ -30,6 +34,7 @@ const App = () => (
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/docs" element={<Docs />} />
             <Route path="/status" element={<Status />} />
+            <Route path="/test/*" element={<Suspense fallback={null}><TestRoutes /></Suspense>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
